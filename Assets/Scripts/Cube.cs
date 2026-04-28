@@ -14,6 +14,11 @@ public class Cube : MonoBehaviour
 
     public Renderer Renderer => _renderer;
 
+    private void Start()
+    {
+        _originalColor = Renderer.material.color;
+    }
+
     private void FixedUpdate()
     {
         if (_isPlatformTouched)
@@ -32,13 +37,6 @@ public class Cube : MonoBehaviour
                 Destroying?.Invoke(this);
             }
         }
-
-        Debug.DrawRay(transform.position, Vector3.down * _rayLength, Color.red);
-    }
-
-    private void Start()
-    {
-        _originalColor = Renderer.material.color;
     }
 
     public void ResetState()

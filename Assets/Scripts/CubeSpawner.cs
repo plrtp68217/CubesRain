@@ -14,7 +14,6 @@ public class CubeSpawner : MonoBehaviour
 
     public Vector3 SpawnerPosition => transform.position;
 
-
     private void Awake()
     {
         _pool = new ObjectPool<Cube>(
@@ -38,15 +37,6 @@ public class CubeSpawner : MonoBehaviour
         _pool.Get();
     }
 
-    private Cube OnCreateCube()
-    {
-        Cube cube = Instantiate(_prefab);
-
-        cube.Destroying += OnDestroying;
-
-        return cube;
-    }
-
     private void OnDestroying(Cube cube)
     {
         StartCoroutine(DestroyWithDelay(cube));
@@ -59,6 +49,15 @@ public class CubeSpawner : MonoBehaviour
         yield return new WaitForSeconds(delay);
 
         _pool.Release(cube);
+    }
+
+    private Cube OnCreateCube()
+    {
+        Cube cube = Instantiate(_prefab);
+
+        cube.Destroying += OnDestroying;
+
+        return cube;
     }
 
     private void OnGetCube(Cube cube)
