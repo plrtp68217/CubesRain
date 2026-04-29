@@ -7,9 +7,6 @@ public class Spawner : MonoBehaviour
     [SerializeField] private Cube _prefab;
     [SerializeField] private float _spawnRadius;
 
-    [SerializeField] private float _minDeactivationDelay = 2f;
-    [SerializeField] private float _maxDeactivationDelay = 5f;
-
     [SerializeField] private float _initialSpawnDelay = 0f;
     [SerializeField] private float _spawnInterval = 0.2f;
 
@@ -47,15 +44,6 @@ public class Spawner : MonoBehaviour
 
     private void OnDeactivating(Cube cube)
     {
-        StartCoroutine(DeactivateWithDelay(cube));
-    }
-
-    private IEnumerator DeactivateWithDelay(Cube cube)
-    {
-        float delay = Random.Range(_minDeactivationDelay, _maxDeactivationDelay);
-
-        yield return new WaitForSeconds(delay);
-
         _pool.Release(cube);
     }
 

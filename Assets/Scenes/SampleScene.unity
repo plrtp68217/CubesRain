@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 30452181}
   - component: {fileID: 30452180}
   - component: {fileID: 30452179}
+  - component: {fileID: 30452182}
   m_Layer: 0
   m_Name: Platform
   m_TagString: Platform
@@ -230,6 +231,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 30452177}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &30452182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30452177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b9b9fe43551e7e4297fbd4ec51a94f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Platform
 --- !u!1 &211042524
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,6 +255,7 @@ GameObject:
   - component: {fileID: 211042528}
   - component: {fileID: 211042527}
   - component: {fileID: 211042526}
+  - component: {fileID: 211042529}
   m_Layer: 0
   m_Name: Platform
   m_TagString: Platform
@@ -341,6 +355,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211042524}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &211042529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211042524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b9b9fe43551e7e4297fbd4ec51a94f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Platform
 --- !u!1 &231444383
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,7 +380,7 @@ GameObject:
   m_Layer: 0
   m_Name: Spawner
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 7250588514170254948, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -372,8 +398,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CubeSpawner
   _prefab: {fileID: 1626633913598965518, guid: 0fc2069fe7c9c224e927cc47e9d6b75e, type: 3}
   _spawnRadius: 8
-  _minDestroyDelay: 2
-  _maxDestroyDelay: 5
   _initialSpawnDelay: 0
   _spawnInterval: 0.2
 --- !u!4 &231444385
@@ -816,6 +840,7 @@ GameObject:
   - component: {fileID: 2127290883}
   - component: {fileID: 2127290882}
   - component: {fileID: 2127290881}
+  - component: {fileID: 2127290884}
   m_Layer: 0
   m_Name: Platform
   m_TagString: Platform
@@ -915,6 +940,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2127290879}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2127290884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2127290879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b9b9fe43551e7e4297fbd4ec51a94f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Platform
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
