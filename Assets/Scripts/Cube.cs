@@ -4,13 +4,13 @@ using UnityEngine;
 public class Cube : MonoBehaviour
 {
     [SerializeField] private float _rayLength = 1.5f;
+    [SerializeField] private string _platformTag = "Platform";
     [SerializeField] private Renderer _renderer;
 
     private Color _originalColor;
-
     private bool _isPlatformTouched = false;
 
-    public event Action<Cube> Destroying;
+    public event Action<Cube> Deactivating;
 
     public Renderer Renderer => _renderer;
 
@@ -28,13 +28,13 @@ public class Cube : MonoBehaviour
 
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, _rayLength))
         {
-            if (hit.collider.CompareTag("Platform"))
+            if (hit.collider.CompareTag(_platformTag))
             {
                 _isPlatformTouched = true;
 
                 Renderer.material.color = UnityEngine.Random.ColorHSV();
 
-                Destroying?.Invoke(this);
+                Deactivating?.Invoke(this);
             }
         }
     }

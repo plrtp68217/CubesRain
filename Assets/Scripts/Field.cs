@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class CubesField : MonoBehaviour
+public class Field : MonoBehaviour
 {
-    [SerializeField] private CubeSpawner _spawner;
+    [SerializeField] private Spawner _spawner;
 
     private void Start()
     {
