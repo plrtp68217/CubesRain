@@ -7,15 +7,13 @@ public class Spawner : MonoBehaviour
     [SerializeField] private Cube _prefab;
     [SerializeField] private float _spawnRadius;
 
-    [SerializeField] private float _minDestroyDelay = 2f;
-    [SerializeField] private float _maxDestroyDelay = 5f;
+    [SerializeField] private float _minDeactivationDelay = 2f;
+    [SerializeField] private float _maxDeactivationDelay = 5f;
 
     [SerializeField] private float _initialSpawnDelay = 0f;
     [SerializeField] private float _spawnInterval = 0.2f;
 
     private ObjectPool<Cube> _pool;
-
-    public Vector3 Position => transform.position;
 
     private void Awake()
     {
@@ -30,14 +28,16 @@ public class Spawner : MonoBehaviour
             );
     }
 
-    private void OnDisable()
-    {
-        _pool.Clear();
-    }
-
-    public void StartSpawning()
+    private void OnEnable()
     {
         InvokeRepeating(nameof(GetCube), _initialSpawnDelay, _spawnInterval);
+    }
+
+    private void OnDisable()
+    {
+        CancelInvoke(nameof(GetCube));
+
+        _pool.Clear();
     }
 
     private void GetCube()
@@ -52,7 +52,7 @@ public class Spawner : MonoBehaviour
 
     private IEnumerator DeactivateWithDelay(Cube cube)
     {
-        float delay = Random.Range(_minDestroyDelay, _maxDestroyDelay);
+        float delay = Random.Range(_minDeactivationDelay, _maxDeactivationDelay);
 
         yield return new WaitForSeconds(delay);
 
@@ -89,13 +89,9 @@ public class Spawner : MonoBehaviour
 
     private Vector3 GetSpawnPosition()
     {
-        Vector2 randomPoint2D = Random.insideUnitCircle * _spawnRadius;
+        Vector3 offset = Random.insideUnitSphere * _spawnRadius;
 
-        Vector3 spawnPosition = new(
-            randomPoint2D.x + Position.x,
-            Position.y,
-            randomPoint2D.y + Position.z
-        );
+        Vector3 spawnPosition = transform.position + offset;
 
         return spawnPosition;
     }
